@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sandeep's Heart | For Hampi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Dancing+Script:wght@400;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--rose:#ff4d6d;--cream:#f8f0f0;--ink:#0a0608;--paper:#fdf6e3;--paper2:#f9eed5}
+html,body{height:100%;background:var(--ink);overflow:hidden;font-family:'Inter',sans-serif;color:var(--cream);cursor:none}
+
+/* CURSOR */
+#cur{position:fixed;width:12px;height:12px;background:var(--rose);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .08s;mix-blend-mode:screen}
+#cur-ring{position:fixed;width:36px;height:36px;border:1px solid rgba(255,77,109,.35);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .1s ease,top .1s ease}
+
+/* BG */
+#stars{position:fixed;inset:0;z-index:0}
+#vignette{position:fixed;inset:0;z-index:1;background:radial-gradient(ellipse 60% 50% at 50% 100%,rgba(255,77,109,.08) 0%,transparent 70%),radial-gradient(ellipse 80% 30% at 50% 0%,rgba(80,0,30,.4) 0%,transparent 80%);pointer-events:none}
+
+/* PARTICLES */
+.petal{position:fixed;pointer-events:none;z-index:2;animation:petalDrift linear forwards}
+@keyframes petalDrift{0%{opacity:.8;transform:translateY(-30px) rotate(0deg) scale(1)}100%{opacity:0;transform:translateY(110vh) rotate(720deg) scale(.3)}}
+.lantern{position:fixed;pointer-events:none;z-index:2;animation:lanternRise linear forwards}
+@keyframes lanternRise{0%{opacity:0;transform:translateY(0) rotate(-3deg)}8%{opacity:.85}90%{opacity:.55}100%{opacity:0;transform:translateY(-115vh) rotate(3deg)}}
+
+/* MAIN STAGE */
+#stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:10;padding:40px 24px;cursor:none}
+#letter-wrap{max-width:560px;width:100%;text-align:center;animation:entryFade 1.2s ease forwards}
+@keyframes entryFade{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:translateY(0)}}
+.ornament{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:32px}
+.o-line{height:.5px;width:72px;background:linear-gradient(90deg,transparent,rgba(255,77,109,.5),transparent)}
+.o-dot{width:4px;height:4px;border-radius:50%;background:rgba(255,77,109,.7)}
+.o-dot.sm{width:2.5px;height:2.5px;opacity:.5}
+#badge{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,77,109,.45);margin-bottom:18px}
+#enText{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.35rem,4vw,2rem);line-height:1.75;color:rgba(248,240,240,.93);letter-spacing:.01em;min-height:100px}
+.mid-rule{display:flex;align-items:center;gap:14px;margin:26px auto;max-width:200px}
+.mr-line{flex:1;height:.5px;background:rgba(255,77,109,.25)}
+.mr-heart{font-size:11px;color:rgba(255,77,109,.5)}
+#teText{font-family:'Dancing Script',cursive;font-size:clamp(1.3rem,4vw,1.85rem);color:var(--rose);opacity:0;transform:translateY(12px);transition:opacity .8s ease,transform .8s ease;text-shadow:0 0 40px rgba(255,77,109,.35)}
+#teText.show{opacity:1;transform:translateY(0)}
+.blink{display:inline-block;width:2px;height:.95em;background:rgba(255,77,109,.8);margin-left:3px;vertical-align:middle;animation:bk .85s infinite}
+@keyframes bk{50%{opacity:0}}
+#progress{display:flex;gap:10px;justify-content:center;margin-top:44px}
+.pdot{width:5px;height:5px;border-radius:50%;border:.5px solid rgba(255,77,109,.4);background:rgba(255,77,109,.1);transition:all .4s ease}
+.pdot.active{background:var(--rose);transform:scale(1.4);border-color:var(--rose)}
+.pdot.done{background:rgba(255,77,109,.4)}
+#hint{position:fixed;bottom:30px;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:rgba(248,240,240,.28);animation:breathe 2.8s infinite ease-in-out;pointer-events:none;z-index:11}
+@keyframes breathe{0%,100%{opacity:.12;transform:translateY(0)}50%{opacity:.45;transform:translateY(-4px)}}
+.ripple{position:fixed;border-radius:50%;border:1px solid rgba(255,77,109,.5);pointer-events:none;transform:translate(-50%,-50%);animation:ripOut .9s ease-out forwards;z-index:6}
+@keyframes ripOut{0%{width:0;height:0;opacity:.8}100%{width:180px;height:180px;opacity:0}}
+.sweep{position:fixed;inset:0;background:rgba(255,77,109,.05);z-index:9;pointer-events:none;transform-origin:left;animation:swp .55s ease forwards}
+@keyframes swp{0%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(0)}}
+
+/* ===================== LOVE LETTER BUTTON ===================== */
+#ll-btn {
+  position: fixed;
+  bottom: 70px; right: 32px;
+  z-index: 20;
+  display: flex; align-items: center; gap: 9px;
+  padding: 11px 22px;
+  background: transparent;
+  border: 1px solid rgba(255,77,109,.45);
+  border-radius: 40px;
+  color: rgba(248,240,240,.75);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 15px;
+  letter-spacing: .04em;
+  cursor: none;
+  transition: border-color .3s, color .3s, background .3s;
+  animation: btnPulse 3s infinite ease-in-out;
+}
+#ll-btn:hover{border-color:rgba(255,77,109,.85);color:#fff;background:rgba(255,77,109,.08)}
+@keyframes btnPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,77,109,0)}50%{box-shadow:0 0 14px 3px rgba(255,77,109,.2)}}
+.btn-seal{width:18px;height:18px;position:relative;flex-shrink:0}
+.btn-seal svg{width:100%;height:100%}
+
+/* ===================== ENVELOPE OVERLAY ===================== */
+#env-overlay{
+  position:fixed;inset:0;z-index:50;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(8,3,6,.0);
+  pointer-events:none;
+  transition:background .6s ease;
+}
+#env-overlay.open{background:rgba(8,3,6,.88);pointer-events:all}
+
+/* ENVELOPE */
+#envelope{
+  position:relative;
+  width:min(420px,90vw);
+  height:min(280px,55vw);
+  cursor:none;
+  transform:scale(0.6) translateY(80px);
+  opacity:0;
+  transition:transform .7s cubic-bezier(.22,1,.36,1), opacity .5s ease;
+  flex-shrink:0;
+}
+#envelope.risen{transform:scale(1) translateY(0);opacity:1}
+
+.env-body{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,#e8d5b0 0%,#d4b97a 100%);
+  border-radius:4px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+  overflow:hidden;
+}
+.env-left{position:absolute;bottom:0;left:0;width:0;height:0;border-style:solid;border-width:min(140px,27vw) 0 0 min(210px,45vw);border-color:transparent transparent transparent #c8a55e;z-index:2}
+.env-right{position:absolute;bottom:0;right:0;width:0;height:0;border-style:solid;border-width:min(140px,27vw) min(210px,45vw) 0 0;border-color:transparent #b8944e transparent transparent;z-index:2}
+.env-bottom{position:absolute;bottom:0;left:0;right:0;height:50%;background:#d4b97a;z-index:1}
+
+/* FLAP */
+.env-flap{
+  position:absolute;top:0;left:0;right:0;
+  height:50%;
+  background:linear-gradient(175deg,#e2c880 0%,#c8a84e 100%);
+  clip-path:polygon(0 0,50% 55%,100% 0);
+  transform-origin:top center;
+  transition:transform 1.1s cubic-bezier(.6,-.2,.4,1.2);
+  z-index:5;
+}
+.env-flap.opened{transform:rotateX(180deg) translateY(-2px)}
+
+/* WAX SEAL on envelope */
+#wax-seal{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:56px;height:56px;
+  z-index:6;
+  cursor:none;
+  transition:transform .4s ease, opacity .4s ease;
+}
+#wax-seal:hover{transform:translate(-50%,-50%) scale(1.08)}
+#wax-seal.broken{transform:translate(-50%,-50%) scale(0) rotate(30deg);opacity:0}
+#wax-seal svg{width:100%;height:100%}
+
+/* click me text under envelope */
+#env-tap-hint{
+  position:absolute;bottom:-36px;left:0;right:0;
+  text-align:center;
+  font-size:10px;letter-spacing:3px;text-transform:uppercase;
+  color:rgba(248,240,240,.35);
+  animation:breathe 2s infinite;
+}
+
+/* ===================== PAPER LETTER ===================== */
+#paper-wrap{
+  position:fixed;inset:0;z-index:60;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+  overflow-y:auto;
+  padding:30px 16px;
+}
+
+#paper{
+  position:relative;
+  width:min(560px,92vw);
+  min-height:700px;
+  background:var(--paper);
+  border-radius:2px;
+  padding:52px 52px 60px;
+  box-shadow:0 40px 100px rgba(0,0,0,.7), inset 0 0 0 .5px rgba(180,140,60,.3);
+  transform:translateY(60px) scale(.92);
+  opacity:0;
+  transition:transform .9s cubic-bezier(.22,1,.36,1) .1s, opacity .6s ease .1s;
+  pointer-events:none;
+  overflow:hidden;
+}
+#paper::before{
+  content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(transparent, transparent 27px, rgba(180,140,60,.12) 28px);
+  pointer-events:none;
+}
+/* left red margin line */
+#paper::after{
+  content:'';position:absolute;
+  top:0;bottom:0;left:72px;
+  width:1px;background:rgba(220,100,100,.2);
+  pointer-events:none;
+}
+#paper.visible{transform:translateY(0) scale(1);opacity:1;pointer-events:all}
+
+/* paper fold corners */
+.fold{position:absolute;top:0;right:0;width:32px;height:32px;
+  background:linear-gradient(225deg,#e8dbb0 50%,#d4c080 50%);
+  clip-path:polygon(100% 0,100% 100%,0 0);
+}
+
+/* LETTER CONTENT */
+.paper-date{
+  font-family:'Dancing Script',cursive;
+  font-size:13px;color:#8a6a30;
+  text-align:right;margin-bottom:28px;
+  opacity:0;transition:opacity .6s ease;
+}
+.paper-date.ink{opacity:1}
+
+.paper-dear{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;font-size:1.25rem;
+  color:#5a3e1a;margin-bottom:20px;
+  opacity:0;transition:opacity .6s ease;
+}
+.paper-dear.ink{opacity:1}
+
+.paper-body{
+  font-family:'Dancing Script',cursive;
+  font-size:clamp(1.1rem,3vw,1.3rem);
+  line-height:2.05;
+  color:#3a2a0e;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+
+.paper-sign{
+  font-family:'Dancing Script',cursive;
+  font-size:1.5rem;
+  color:#8a3020;
+  text-align:right;
+  margin-top:30px;
+  opacity:0;transition:opacity 1s ease;
+}
+.paper-sign.ink{opacity:1}
+
+/* pen cursor effect on paper */
+.ink-cursor{display:inline-block;width:1.5px;height:1.1em;background:#3a2a0e;margin-left:1px;vertical-align:middle;animation:bk .7s infinite}
+
+/* CLOSE BTN */
+#close-btn{
+  position:fixed;top:22px;right:24px;z-index:70;
+  width:36px;height:36px;
+  border:1px solid rgba(248,240,240,.25);border-radius:50%;
+  background:transparent;
+  color:rgba(248,240,240,.6);
+  font-size:18px;
+  display:none;align-items:center;justify-content:center;
+  cursor:none;
+  transition:border-color .3s,color .3s;
+}
+#close-btn:hover{border-color:rgba(255,77,109,.6);color:#fff}
+#close-btn.show{display:flex}
+
+/* scent particles from paper */
+.scent{position:absolute;width:4px;height:4px;border-radius:50%;background:rgba(255,200,100,.6);pointer-events:none;animation:scentRise linear forwards}
+@keyframes scentRise{0%{opacity:.7;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-80px) scale(0.2)}}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<canvas id="stars"></canvas>
+<div id="vignette"></div>
+
+<!-- MAIN DIARY STAGE -->
+<div id="stage" onclick="handleTap(event)">
+  <div id="letter-wrap">
+    <div class="ornament">
+      <div class="o-line"></div><div class="o-dot"></div><div class="o-dot sm"></div><div class="o-dot"></div><div class="o-line"></div>
+    </div>
+    <div id="badge">Letter 1 of 5</div>
+    <p id="enText"></p>
+    <div class="mid-rule"><div class="mr-line"></div><div class="mr-heart">❧</div><div class="mr-line"></div></div>
+    <p id="teText"></p>
+    <div id="progress"></div>
+  </div>
+</div>
+
+<div id="hint">Tap anywhere · open the next letter</div>
+
+<!-- LOVE LETTER BUTTON -->
+<button id="ll-btn" onclick="openEnvelope()">
+  <div class="btn-seal">
+    <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="10" cy="10" r="9" fill="rgba(255,77,109,0.2)" stroke="rgba(255,77,109,0.7)" stroke-width="0.8"/>
+      <path d="M10 14s-5-3.5-5-6.5a3 3 0 016 0 3 3 0 016 0C17 10.5 10 14 10 14z" fill="rgba(255,77,109,0.8)"/>
+    </svg>
+  </div>
+  Love Letter
+</button>
+
+<!-- ENVELOPE OVERLAY -->
+<div id="env-overlay">
+  <div style="position:relative;display:flex;flex-direction:column;align-items:center">
+    <div id="envelope">
+      <div class="env-body">
+        <div class="env-flap" id="env-flap"></div>
+        <div class="env-left"></div>
+        <div class="env-right"></div>
+        <div class="env-bottom"></div>
+        <div id="wax-seal" onclick="breakSeal(event)">
+          <svg viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="28" cy="28" r="26" fill="#cc2244" opacity="0.92"/>
+            <circle cx="28" cy="28" r="20" fill="none" stroke="rgba(255,180,180,0.4)" stroke-width="1"/>
+            <text x="28" y="33" text-anchor="middle" font-family="Dancing Script,cursive" font-size="16" fill="rgba(255,220,220,0.9)" font-weight="700">S</text>
+            <circle cx="28" cy="28" r="25.5" fill="none" stroke="rgba(200,50,80,0.6)" stroke-width="0.8"/>
+          </svg>
+        </div>
+      </div>
+      <div id="env-tap-hint">Click the seal to open</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAPER LETTER -->
+<div id="paper-wrap">
+  <div id="paper">
+    <div class="fold"></div>
+    <div class="paper-date" id="pDate"></div>
+    <div class="paper-dear" id="pDear"></div>
+    <div class="paper-body" id="pBody"></div>
+    <div class="paper-sign" id="pSign"></div>
+  </div>
+</div>
+
+<!-- CLOSE -->
+<button id="close-btn" onclick="closeLetter()">✕</button>
+
+<script>
+/* ===================== DIARY DATA ===================== */
+const diary=[
+  {en:"I know my anger burns like a storm sometimes. But Maa, never forget — even in the middle of that storm, you are the only peace I have.",te:"నా కోపం క్షణికం... నా ప్రేమ శాశ్వతం."},
+  {en:"Everytime you said you cant understand me , Only God and me only knows how much i understanding you 😓.",te:"నీకోసం నేను పడే తపన... దేవుడికే తెలుసు."},
+  {en:"Maybe my words hurts u but my love,anger,jealous etc.. will be true but not words 😁."},
+  {en:"for ur birthday i didn't came to meet u , but maybe this website will satisfy !"},
+  {en:"Stay happy, Maaa😘🥰. Don't take any wrong steps. No matter how much we fight, I am always standing right behind you.",te:"నేను ఎల్లప్పుడూ నీతోనే ఉంటాను... అమ్మా."}
+];
+
+const LOVE_LETTER = `I fight with you sometimes.
+ 
+Mimalnii 1 day choosinapudu some magic is there at you !
+nen ninu enta badha petanoo nak telsu kani nuvu kavali ani ochav choodu adi chaluu e jeeviatanki 
+Mana marriage gurunchi em bayapadakuu , nen manchi job techkonii nen opistaa ["mee hona😍"]
+
+But one thing elanti worng path loki vellaku , okati gurtupetko nuvu wrong step vesav ani nak telestee nen inka ni life loki ranuu [ nuvu anachuu nen 3 times accept chesan kada anii , nen 3 times vadilesinaa nen vere ammayi ni love cheyaled stable gaa unaa ] !!
+
+This is not a love letter ,  warning letter 😂😂
+`;
+
+let current=0, typing=false, tid=null;
+let envState='closed'; // closed → risen → opened → letterShown
+
+/* ===================== STARS ===================== */
+const cv=document.getElementById('stars'),cx=cv.getContext('2d');
+let stars=[];
+function resize(){
+  cv.width=innerWidth;cv.height=innerHeight;
+  stars=Array.from({length:160},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.3+.2,phase:Math.random()*Math.PI*2,spd:Math.random()*.006+.001}));
+}
+function drawStars(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  stars.forEach(s=>{s.phase+=s.spd;const a=.1+.65*((Math.sin(s.phase)+1)/2);cx.beginPath();cx.arc(s.x,s.y,s.r,0,Math.PI*2);cx.fillStyle=`rgba(255,200,215,${a.toFixed(2)})`;cx.fill()});
+  requestAnimationFrame(drawStars);
+}
+resize();drawStars();
+window.addEventListener('resize',resize);
+
+/* ===================== CURSOR ===================== */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+document.addEventListener('mousemove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px'});
+document.addEventListener('mousedown',()=>cur.style.transform='translate(-50%,-50%) scale(1.6)');
+document.addEventListener('mouseup',()=>cur.style.transform='translate(-50%,-50%) scale(1)');
+
+/* ===================== PETALS ===================== */
+const PCS=['#ff5577','#ff3366','#ff8899','#ff667a','#cc3355'];
+function spawnPetal(){
+  const p=document.createElement('div');p.className='petal';
+  const sz=6+Math.random()*8;
+  p.style.cssText=`left:${Math.random()*100}vw;top:-20px;width:${sz}px;height:${sz*1.7}px;border-radius:50% 10% 50% 10%;background:${PCS[Math.floor(Math.random()*PCS.length)]};transform:rotate(${Math.random()*360}deg);animation-duration:${7+Math.random()*7}s`;
+  document.body.appendChild(p);setTimeout(()=>p.remove(),14000);
+}
+setInterval(spawnPetal,1200);
+
+/* ===================== LANTERNS ===================== */
+function spawnLantern(){
+  const svg=`<svg width="28" height="46" viewBox="0 0 28 46" xmlns="http://www.w3.org/2000/svg"><line x1="14" y1="0" x2="14" y2="8" stroke="rgba(255,180,70,.5)" stroke-width=".8"/><rect x="3" y="8" width="22" height="30" rx="11" fill="rgba(255,160,50,.13)" stroke="rgba(255,180,70,.55)" stroke-width=".7"/><rect x="8" y="14" width="12" height="18" rx="6" fill="rgba(255,200,80,.09)"/><ellipse cx="14" cy="40" rx="5" ry="1.5" fill="rgba(255,160,50,.3)"/></svg>`;
+  const l=document.createElement('div');l.className='lantern';l.innerHTML=svg;
+  const dur=12+Math.random()*8;l.style.cssText=`left:${8+Math.random()*84}vw;bottom:-60px;animation-duration:${dur}s`;
+  document.body.appendChild(l);setTimeout(()=>l.remove(),dur*1000);
+}
+setInterval(spawnLantern,4000);
+
+/* ===================== DOTS ===================== */
+const prog=document.getElementById('progress');
+diary.forEach((_,i)=>{const d=document.createElement('div');d.className='pdot';d.id='pd'+i;prog.appendChild(d)});
+function setDots(a){diary.forEach((_,i)=>{document.getElementById('pd'+i).className='pdot'+(i===a?' active':i<a?' done':'')})}
+
+/* ===================== TYPEWRITER (diary) ===================== */
+const enEl=document.getElementById('enText'),teEl=document.getElementById('teText'),badge=document.getElementById('badge');
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function typeWrite(text,el,cb){
+  clearInterval(tid);el.innerHTML='';let i=0;typing=true;
+  tid=setInterval(()=>{
+    if(i<text.length){el.innerHTML=esc(text.slice(0,i+1))+'<span class="blink"></span>';i++}
+    else{clearInterval(tid);el.innerHTML=esc(text);typing=false;if(cb)cb()}
+  },36);
+}
+function showCard(idx){
+  badge.textContent=`Letter ${idx+1} of ${diary.length}`;
+  setDots(idx);teEl.classList.remove('show');teEl.innerHTML='';
+  typeWrite(diary[idx].en,enEl,()=>{
+    setTimeout(()=>{teEl.innerHTML=diary[idx].te;teEl.classList.add('show')},650);
+  });
+}
+
+/* ===================== RIPPLE / SWEEP ===================== */
+function ripple(x,y){const r=document.createElement('div');r.className='ripple';r.style.left=x+'px';r.style.top=y+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),1000)}
+function sweep(){const s=document.createElement('div');s.className='sweep';document.body.appendChild(s);setTimeout(()=>s.remove(),700)}
+
+/* ===================== DIARY TAP ===================== */
+function handleTap(e){
+  if(typing){clearInterval(tid);typing=false;enEl.innerHTML=esc(diary[current].en);teEl.innerHTML=diary[current].te;teEl.classList.add('show');return}
+  ripple(e.clientX,e.clientY);
+  if(current<diary.length-1){current++;sweep();setTimeout(()=>showCard(current),220);if(current===diary.length-1)document.getElementById('hint').textContent='— the end —'}
+  else{for(let i=0;i<12;i++)setTimeout(spawnPetal,i*60);for(let i=0;i<3;i++)setTimeout(spawnLantern,i*400);document.getElementById('hint').textContent='— always with you —'}
+}
+
+/* ===================== LOVE LETTER FLOW ===================== */
+function openEnvelope(){
+  if(envState!=='closed') return;
+  envState='rising';
+  const overlay=document.getElementById('env-overlay');
+  const env=document.getElementById('envelope');
+  // freeze diary taps
+  document.getElementById('stage').style.pointerEvents='none';
+  document.getElementById('hint').style.display='none';
+  document.getElementById('ll-btn').style.display='none';
+
+  overlay.classList.add('open');
+  setTimeout(()=>{env.classList.add('risen');envState='risen'},50);
+}
+
+function breakSeal(e){
+  e.stopPropagation();
+  if(envState!=='risen') return;
+  envState='opening';
+  const seal=document.getElementById('wax-seal');
+  const flap=document.getElementById('env-flap');
+  seal.classList.add('broken');
+  setTimeout(()=>{flap.classList.add('opened')},400);
+  // after flap opens, slide paper up from envelope
+  setTimeout(()=>{showPaper()},1400);
+}
+
+/* scent particles */
+function scentBurst(){
+  const paper=document.getElementById('paper');
+  for(let i=0;i<8;i++){
+    const sc=document.createElement('div');
+    sc.className='scent';
+    sc.style.cssText=`left:${20+Math.random()*60}%;top:${30+Math.random()*30}%;animation-duration:${1.5+Math.random()}s;animation-delay:${Math.random()*.5}s`;
+    paper.appendChild(sc);
+    setTimeout(()=>sc.remove(),2500);
+  }
+}
+
+/* write letter on paper */
+let paperTid=null;
+function showPaper(){
+  envState='letterShown';
+  const overlay=document.getElementById('env-overlay');
+  const paperWrap=document.getElementById('paper-wrap');
+  const paper=document.getElementById('paper');
+  const closeBtn=document.getElementById('close-btn');
+
+  // fade overlay behind
+  overlay.style.background='rgba(8,3,6,.94)';
+  paperWrap.style.pointerEvents='all';
+  paper.classList.add('visible');
+  closeBtn.classList.add('show');
+
+  setTimeout(()=>{
+    scentBurst();
+    // date
+    const pDate=document.getElementById('pDate');
+    pDate.textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+    pDate.classList.add('ink');
+
+    setTimeout(()=>{
+      document.getElementById('pDear').textContent='Hello Madam nenu mi priyamina sandeep ni,';
+      document.getElementById('pDear').classList.add('ink');
+
+      setTimeout(()=>{writeLetter()},600);
+    },700);
+  },400);
+}
+
+function writeLetter(){
+  const bodyEl=document.getElementById('pBody');
+  const signEl=document.getElementById('pSign');
+  const lines=LOVE_LETTER.split('\n').slice(2); // skip header used for structure
+  const text=lines.join('\n');
+
+  // full text, typewriter char by char
+  let i=0; bodyEl.innerHTML='';
+  paperTid=setInterval(()=>{
+    if(i<text.length){
+      bodyEl.innerHTML=text.slice(0,i+1).replace(/\n/g,'<br>')+'<span class="ink-cursor"></span>';
+      // auto scroll
+      const pw=document.getElementById('paper-wrap');
+      pw.scrollTop=pw.scrollHeight;
+      i++;
+    } else {
+      clearInterval(paperTid);
+      bodyEl.innerHTML=text.replace(/\n/g,'<br>');
+      setTimeout(()=>{signEl.textContent='— Itluuu mi sandeep💕 ';signEl.classList.add('ink')},800);
+    }
+  },55);
+}
+
+function closeLetter(){
+  const overlay=document.getElementById('env-overlay');
+  const paperWrap=document.getElementById('paper-wrap');
+  const paper=document.getElementById('paper');
+  const closeBtn=document.getElementById('close-btn');
+  const env=document.getElementById('envelope');
+  const flap=document.getElementById('env-flap');
+  const seal=document.getElementById('wax-seal');
+
+  clearInterval(paperTid);
+  paper.classList.remove('visible');
+  closeBtn.classList.remove('show');
+  paperWrap.style.pointerEvents='none';
+
+  setTimeout(()=>{
+    overlay.classList.remove('open');
+    overlay.style.background='';
+    env.classList.remove('risen');
+    flap.classList.remove('opened');
+    seal.classList.remove('broken');
+    // reset paper
+    ['pDate','pDear','pBody','pSign'].forEach(id=>{
+      const el=document.getElementById(id);
+      el.innerHTML='';el.classList.remove('ink');
+    });
+    envState='closed';
+    document.getElementById('stage').style.pointerEvents='all';
+    document.getElementById('hint').style.display='';
+    document.getElementById('ll-btn').style.display='';
+  },700);
+}
+
+/* ===================== INIT ===================== */
+showCard(0);
+</script>
+</body>
+</html>

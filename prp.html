@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hampi, I have a question... ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose: #ff4d6d;
+            --bg-dark: #120105;
+            --gold: #ffb703;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg-dark);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        /* --- THE VIDEO VAULT FRAME --- */
+        .video-vault {
+            position: relative;
+            width: 100%;
+            max-width: 750px;
+            aspect-ratio: 9/16;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            transform: scale(0.9);
+            opacity: 0;
+            animation: vaultReveal 1s ease-out forwards;
+        }
+
+        @keyframes vaultReveal {
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .video-vault::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, transparent 40%, #000 95%);
+            pointer-events: none;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --- THE EMOTIONAL OVERLAY --- */
+        .proposal-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 10;
+            padding: 30px;
+            opacity: 0;
+            transition: opacity 1s 1s;
+            pointer-events: none;
+        }
+
+        .proposal-overlay.reveal { opacity: 1; pointer-events: auto; }
+
+        .telugu-promise {
+            font-size: 1.2rem;
+            color: var(--gold);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .english-promise {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: var(--rose);
+        }
+
+        /* --- SUCCESS POPUP --- */
+        #success-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 1, 5, 0.95);
+            backdrop-filter: blur(15px);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .success-card {
+            background: var(--glass);
+            padding: 50px 40px;
+            border-radius: 40px;
+            border: 1px solid var(--rose);
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255, 77, 109, 0.3);
+            transform: scale(0.8);
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        #success-overlay.active { display: flex; opacity: 1; }
+        #success-overlay.active .success-card { transform: scale(1); }
+
+        .thanks-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--rose);
+            margin-bottom: 15px;
+        }
+
+        .promise-subtext {
+            font-size: 1.1rem;
+            color: var(--gold);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Heart Burst Animation */
+        .burst-heart {
+            position: absolute;
+            pointer-events: none;
+            animation: burst 1.5s ease-out forwards;
+            z-index: 10001;
+        }
+
+        @keyframes burst {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.5); opacity: 0; }
+        }
+
+        /* --- PETAL RAIN --- */
+        .petal {
+            position: fixed;
+            top: -10px;
+            color: var(--rose);
+            font-size: 20px;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        .btn-yes {
+            margin-top: 30px;
+            padding: 15px 40px;
+            background: var(--rose);
+            border: none;
+            color: white;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.4);
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 20;
+        }
+        /* --- FLOATING BACK BUTTON --- */
+    .nav-back {
+        position: fixed;
+        top: 30px;
+        left: 30px;
+        z-index: 9999;
+    }
+
+    .back-circle {
+        width: 50px;
+        height: 50px;
+        background: var(--glass);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        color: white;
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .back-circle:hover {
+        background: var(--rose);
+        transform: scale(1.1) rotate(-10deg);
+        border-color: var(--gold);
+        box-shadow: 0 15px 30px rgba(255, 77, 109, 0.4);
+    }
+
+    .back-circle .arrow {
+        transition: transform 0.3s ease;
+    }
+
+    .back-circle:hover .arrow {
+        transform: translateX(-3px);
+    }
+
+        .btn-yes:hover { transform: scale(1.1) translateY(-3px); }
+    
+
+
+        .final-btn {
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 0 15px rgba(212, 168, 83, 0.2);
+        }
+
+        .final-btn:hover {
+            background: var(--gold);
+            color: var(--deep);
+            box-shadow: 0 0 30px rgba(212, 168, 83, 0.5);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-vault" id="videoVault">
+        <video id="proposalVideo" autoplay loop muted playsinline>
+            <source src="video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+
+       
+    </div>
+
+    <button class="btn-yes" onclick="celebrate()">YES, SANDEEP ❤️</button>
+
+    <div id="success-overlay">
+        <div class="success-card">
+            <h2 class="thanks-text">Thank You Maa.. ❤️</h2>
+            <p class="promise-subtext">I am yours forever ❤️ Always!!.</p>
+            <div style="margin-top: 30px; font-size: 12px; opacity: 0.6; color: white;">Again Thanks for coming into my life ❤️.</div>
+            <a href="main.html" style="text-decoration: none;">
+                <button class="final-btn">Back to Our Story 🌸</button>
+            </a>
+        </div>
+    </div>
+    <div class="nav-back">
+    <a href="main.html" style="text-decoration: none;">
+        <button class="back-circle">
+            <span class="arrow">←</span>
+        </button>
+    </a>
+</div>
+    
+
+    <script>
+        const video = document.getElementById('proposalVideo');
+        const overlay = document.getElementById('overlay');
+        const successOverlay = document.getElementById('success-overlay');
+
+        // Reveal the text overlay after 4 seconds
+        setTimeout(() => {
+            overlay.classList.add('reveal');
+        }, 4000);
+
+        // Petal Rain System
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.innerHTML = '🌸';
+            petal.className = 'petal';
+            petal.style.left = Math.random() * 100 + 'vw';
+            petal.style.animationDuration = Math.random() * 4 + 2 + 's';
+            petal.style.opacity = Math.random() * 0.5 + 0.3;
+            document.body.appendChild(petal);
+            setTimeout(() => petal.remove(), 6000);
+        }
+        setInterval(createPetal, 400);
+
+        // Core Celebrate Function
+        function celebrate() {
+            // 1. Unmute and Restart Video
+            video.muted = true;
+            video.currentTime = 0;
+            video.play();
+
+            // 2. Show Success Popup
+            successOverlay.style.display = 'flex';
+            setTimeout(() => {
+                successOverlay.classList.add('active');
+            }, 10);
+
+            // 3. Create Heart Explosion
+            for (let i = 0; i < 40; i++) {
+                createBurstHeart();
+            }
+            
+            console.log("Hampi said Yes!");
+        }
+
+        function createBurstHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.className = 'burst-heart';
+            
+            const angle = Math.random() * Math.PI * 2;
+            const distance = Math.random() * 300 + 100;
+            heart.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+            heart.style.setProperty('--ty', `${Math.sin(angle) * distance}px`);
+            
+            heart.style.left = '100%';
+            heart.style.top = '50%';
+            heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            
+            successOverlay.appendChild(heart);
+            setTimeout(() => heart.remove(), 1500);
+        }
+    </script>
+</body>
+</html>

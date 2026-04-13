@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For Hampi | April 14</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,900;1,700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --rose: #ff4d6d; --gold: #ffb703; --deep: #1a0105; --white: #fff0f3;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--deep); color: var(--white); font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+
+        /* --- 1. PROPOSING HEART ANIMATION --- */
+        #propose-stage {
+            height: 100vh; width: 100vw; position: fixed; z-index: 10000;
+            background: var(--deep); display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+
+        .propose-heart {
+            font-size: 80px; cursor: pointer; position: relative;
+            animation: heartBeat 1.2s infinite;
+        }
+
+        @keyframes heartBeat {
+            0% { transform: scale(1); filter: drop-shadow(0 0 10px var(--rose)); }
+            50% { transform: scale(1.3); filter: drop-shadow(0 0 30px var(--rose)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 10px var(--rose)); }
+        }
+
+        .propose-heart::before {
+            content: ''; position: absolute; inset: -20px; border: 2px solid var(--rose);
+            border-radius: 50%; animation: ringExpand 2s infinite; opacity: 0;
+        }
+
+        @keyframes ringExpand {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+
+        /* --- 2. HANGING STORY CARDS --- */
+        .hanging-line {
+            width: 2px; height: 100px; background: linear-gradient(to bottom, var(--gold), transparent);
+            margin: 0 auto; transform-origin: top; animation: sway 4s ease-in-out infinite;
+        }
+
+        .story-box {
+            background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 20px;
+            padding: 40px; max-width: 500px; margin: 0 auto; text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5); transform-origin: top center;
+            animation: sway 4s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+
+        h2 { font-family: 'Playfair Display', serif; color: var(--gold); margin-bottom: 15px; font-size: 2rem; }
+        .quote { font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: var(--rose); margin-top: 15px; }
+
+        /* --- 3. BUBBLE ENGINE --- */
+        .bubble {
+            position: fixed; bottom: -100px; background: rgba(255, 77, 109, 0.3);
+            border-radius: 50%; pointer-events: none; z-index: 1;
+            display: flex; align-items: center; justify-content: center; font-size: 10px;
+        }
+
+        /* --- 4. TOP NOTIFICATION --- */
+        .notif-bar {
+            position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
+            background: var(--rose); color: white; padding: 10px 30px; border-radius: 50px;
+            z-index: 11000; transition: 0.5s; font-weight: bold; font-size: 0.9rem;
+        }
+
+        section { min-height: 100vh; padding: 50px 20px; display: flex; flex-direction: column; justify-content: center; }
+
+        /* --- BOTTOM NAVIGATION DOCK (HIDDEN INITIALLY) --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(50px); /* Starts slightly lower */
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 10px 25px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 10001;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            
+            /* Hidden State */
+            opacity: 0;
+            pointer-events: none;
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* Active State when revealed */
+        .bottom-nav.reveal {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .nav-item {
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 5px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item .icon { font-size: 20px; margin-bottom: 4px; }
+        .nav-item .label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .nav-divider { width: 1px; height: 30px; background: rgba(255, 255, 255, 0.2); margin: 0 10px; }
+        
+        .nav-item:hover {
+            transform: translateY(-5px);
+            filter: drop-shadow(0 0 10px var(--rose));
+        }
+    </style>
+</head>
+<body>
+
+<div id="propose-stage">
+    <div class="propose-heart" onclick="unlock()">❤️</div>
+    <p style="margin-top: 30px; letter-spacing: 5px; color: var(--rose);">Press cheyandi madam Garu!</p>
+</div>
+
+<div id="notif" class="notif-bar"></div>
+
+<section>
+    <div class="hanging-line"></div>
+    <div class="story-box">
+        <h2>The First Sight</h2>
+        <p>Our love story will started at one tution point !! Before I knew your name, I knew your eyes. They weren't just eyes; they were the windows to a world I never wanted to leave.</p>
+        <p class="quote">"In a room full of art, I'd still stare at you."</p>
+    </div>
+</section>
+
+<section>
+    <div class="hanging-line"></div>
+    <div class="story-box">
+        <h2>The Nerves</h2>
+        <p>When you said "Sandeep, your reels are nice," my hands shivered. Not out of fear, but because a special feeling first time one girl will come and speak to me 😂.</p>
+        <p class="quote">"My heartbeat skipped a mile the moment you spoke."</p>
+    </div>
+</section>
+
+<section>
+    <div class="hanging-line"></div>
+    <div class="story-box">
+        <h2>India vs Pakistan Fights 😍</h2>
+        <p>Anger isn’t always wrong — sometimes it’s just the truth that’s been ignored for too long..</p>
+        <p class="quote">" Dont think about my anger its not permanent 😂"</p>
+    </div>
+</section>
+
+<section style="text-align: center;">
+    <h1 style="font-family: 'Playfair Display', serif; font-size: 4rem;">Happy 18th</h1>
+    <h2 style="font-family: 'Dancing Script', cursive; font-size: 3rem;">My Dear Love Madam Garu 🥰</h2>
+    <p style="margin-top: 20px; opacity: 0.7;">— Sandeep Kumar</p>
+</section>
+<div class="bottom-nav" id="bottomNav">
+    <a href="prp.html" class="nav-item">
+        <span class="icon">💍</span>
+        <span class="label">Open</span>
+    </a>
+    <div class="nav-divider"></div>
+    <a href="words.html" class="nav-item">
+        <span class="icon">💌</span>
+        <span class="label">My Words</span>
+    </a>
+</div>
+
+
+<script>
+    // 1. Unlock Experience
+    function unlock() {
+        const stage = document.getElementById('propose-stage');
+        stage.style.transition = '2s';
+        stage.style.transform = 'translateY(-100vh)';
+        setTimeout(() => stage.remove(), 2000);
+        document.body.style.overflow = 'auto';
+        initBubbles();
+    }
+
+    // 2. Bubble Engine
+    function initBubbles() {
+        setInterval(() => {
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            const size = Math.random() * 60 + 20 + 'px';
+            bubble.style.width = size;
+            bubble.style.height = size;
+            bubble.style.left = Math.random() * 100 + 'vw';
+            bubble.innerHTML = 'Hampi';
+            document.body.appendChild(bubble);
+
+            const anim = bubble.animate([
+                { transform: 'translateY(0) scale(1)', opacity: 1 },
+                { transform: `translateY(-110vh) scale(1.5)`, opacity: 0 }
+            ], { duration: 6000, easing: 'ease-out' });
+
+            anim.onfinish = () => bubble.remove();
+        }, 500);
+    }
+
+    // 3. Emotional Notifications
+    const phrases = ["I love you more than words ❤️", "You're my mother's grace ✨", "Love you love you maa ", "Be carefull","Share everything me","Youre my headache and Jandu Bam 🤣","Anyway dont overthink im always love you !"];
+    let i = 0;
+    setInterval(() => {
+        const n = document.getElementById('notif');
+        n.innerText = phrases[i];
+        n.style.top = '30px';
+        setTimeout(() => n.style.top = '-100px', 3000);
+        i = (i + 1) % phrases.length;
+    }, 7000);
+
+    // Stop scroll initially
+    document.body.style.overflow = 'hidden';
+
+    // 1. Unlock Experience
+    function unlock() {
+        const stage = document.getElementById('propose-stage');
+        const nav = document.getElementById('bottomNav'); // Get the nav
+
+        stage.style.transition = '2s';
+        stage.style.transform = 'translateY(-100vh)';
+        
+        // REVEAL THE BUTTONS after a short delay
+        setTimeout(() => {
+            nav.classList.add('reveal');
+        }, 1000); // 1 second after heart is tapped
+
+        setTimeout(() => stage.remove(), 2000);
+        document.body.style.overflow = 'auto';
+        initBubbles();
+    }
+</script>
+
+</body>
+</html>
